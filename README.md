@@ -69,6 +69,12 @@ Each PottoAlpha-VAE is tied to one base VAE. Its latents are latents of that bas
 - The scores above for the 16-ch model were measured with the Z-Image copy of the VAE. Other copies of the same VAE have not been scored.
 - This table is about the latent space. Models with a different VAE (for example SDXL, SD3 or Qwen-Image) are not supported.
 
+## Example layer sets
+
+![Layer sets: original, RGBA layer, alpha, foreground colour, new background](assets/layer_sets.jpg)
+
+The kind of layered RGBA material this autoencoder is made to store: an original image, its RGBA layer, the alpha, the foreground colour, and the layer placed on a new background. These are example inputs shown for illustration. They are not reconstructions.
+
 ## Usage
 
 ```bash
