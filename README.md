@@ -110,7 +110,15 @@ The base VAE is downloaded from `Tongyi-MAI/Z-Image-Turbo` (subfolder `vae`). To
 | `config.json` | settings |
 | `pottoalpha_vae/` | inference code |
 
-The weights are hosted on Hugging Face (https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch) and are downloaded automatically by `from_pretrained`. The code is also on GitHub (https://github.com/pottokao-dotcom/pottoalpha-vae-zimage-16ch).
+The weights are hosted on Hugging Face (https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch) and are downloaded automatically by `from_pretrained`.
+
+Direct download:
+
+- weights: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/pottoalpha_vae_zimage16_p512.safetensors
+- reader table: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/reader_table_p512.npz
+- config: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/config.json
+
+ The code is also on GitHub (https://github.com/pottokao-dotcom/pottoalpha-vae-zimage-16ch).
 
 ## License
 
