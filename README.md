@@ -79,6 +79,8 @@ The base VAE is downloaded from `Tongyi-MAI/Z-Image-Turbo` (subfolder `vae`). To
 | `config.json` | settings |
 | `pottoalpha_vae/` | inference code |
 
+The weights are hosted on Hugging Face (https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch) and are downloaded automatically by `from_pretrained`. The code is also on GitHub (https://github.com/pottokao-dotcom/pottoalpha-vae-zimage-16ch).
+
 ## License
 
 - The code and weights in this repository are released under the **PottoAlpha Community License 1.0** (see `LICENSE`). In short: free for research and personal use, and free for commercial use by individuals and organisations with annual revenue below US$1,000,000. Above that, commercial use needs a separate licence; open a discussion on the model page.
