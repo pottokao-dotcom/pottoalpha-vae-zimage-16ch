@@ -75,6 +75,13 @@ Each PottoAlpha-VAE is tied to one base VAE. Its latents are latents of that bas
 
 The kind of layered RGBA material this autoencoder is made to store: an original image, its RGBA layer, the alpha, the foreground colour, and the layer placed on a new background. These are example inputs shown for illustration. They are not reconstructions.
 
+The same four sets as layered PSD files (2048 px, 6 layers each):
+
+- arctic white fox: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/examples/arctic_white_fox_layers.psd
+- courtyard portrait: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/examples/courtyard_portrait_layers.psd
+- crystal cocktail: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/examples/crystal_cocktail_layers.psd
+- afghan hound: https://huggingface.co/pottokao/pottoalpha-vae-zimage-16ch/resolve/main/examples/afghan_hound_layers.psd
+
 ## Usage
 
 ```bash
