@@ -1,0 +1,6 @@
+torch>=2.2
+diffusers>=0.36
+safetensors
+huggingface_hub
+numpy
+pillow

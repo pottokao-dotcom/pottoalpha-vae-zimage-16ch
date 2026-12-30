@@ -1,0 +1,86 @@
+PottoAlpha Community License, version 1.0
+
+Copyright (c) 2026 pottokao. All rights reserved except as granted below.
+
+1. Definitions
+
+"Materials" means everything in this repository: the model weights, the
+source code, the reader table, the configuration and the documentation.
+
+"Licensor" means the copyright holder named above.
+
+"You" means the person or legal entity using the Materials, together with
+every entity that controls it, is controlled by it, or is under common
+control with it.
+
+"Annual Revenue" means the total gross revenue, from all sources, that You
+received in Your most recently completed financial year, in US dollars.
+
+"Commercial Use" means any use of the Materials, or of anything derived
+from them, that is primarily intended for commercial advantage or monetary
+compensation. It includes use inside a product or service offered to others,
+and internal use in the operations of a for-profit business.
+
+"Threshold" means US$1,000,000.
+
+2. Free use
+
+Subject to this License, the Licensor grants You a worldwide, non-exclusive,
+non-transferable, royalty-free licence to use, copy, modify and distribute
+the Materials:
+
+  (a) for research, evaluation, education and personal purposes; and
+  (b) for Commercial Use, as long as Your Annual Revenue is below the
+      Threshold.
+
+3. Commercial use at or above the Threshold
+
+If Your Annual Revenue is at or above the Threshold, You may not make any
+Commercial Use of the Materials without first obtaining a separate written
+licence from the Licensor. To ask for one, open a discussion on the model
+page where You obtained the Materials.
+
+If Your Annual Revenue reaches the Threshold after You started Commercial
+Use under Section 2(b), You must obtain such a licence, or stop all
+Commercial Use, within 60 days of the end of that financial year.
+
+4. Redistribution and derivatives
+
+You may distribute the Materials, and works derived from them (including
+modified or fine-tuned weights and modified code), only under this License.
+You must include a copy of this License, keep all copyright notices, and
+state clearly what You changed. You may not grant anyone rights broader than
+those in this License.
+
+5. Your images
+
+The Licensor claims no rights in the images or latents You produce with the
+Materials. This does not change what Section 3 requires for the use of the
+Materials themselves.
+
+6. Third-party components
+
+The Materials work together with a base VAE that is not part of this
+repository. It is provided by its own authors under its own licence, and
+this License does not apply to it.
+
+7. Names
+
+This License gives You no right to use the Licensor's names or marks, except
+to state truthfully where the Materials came from.
+
+8. No warranty
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NON-INFRINGEMENT.
+
+9. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE MATERIALS OR THEIR USE.
+
+10. Termination
+
+This License ends automatically if You breach it. When it ends, You must
+stop using and distributing the Materials.

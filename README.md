@@ -1,0 +1,86 @@
+---
+license: other
+license_name: pottoalpha-community-license-1.0
+license_link: LICENSE
+base_model: Tongyi-MAI/Z-Image-Turbo
+tags:
+- vae
+- rgba
+- alpha
+- transparency
+- z-image
+---
+
+# PottoAlpha-VAE (Z-Image, 16-ch, 512 panel)
+
+An RGBA autoencoder built on the **100% frozen, original Z-Image VAE**. This repository adds a small encoder and decoder (9.05M parameters) and a reader that recover straight-alpha RGBA.
+
+## The base VAE stays frozen
+
+- **No base weight is modified.** The original Z-Image VAE is loaded as released and used as is. It is not fine-tuned, not retrained and not included in this repository.
+- **RGB behaviour is untouched.** Ordinary RGB images encode and decode through the base VAE exactly as before.
+- **The existing ecosystem keeps working.** This is the main difference from RGBA autoencoders that retrain the VAE: the latent space is not replaced, so Z-Image checkpoints, LoRAs and pipelines built for it stay valid. Nothing has to be retrained for a new VAE.
+- **Transparency lives in the same latent space.** Both latents below are 16-channel Z-Image latents. Decoding `z_main` with the plain Z-Image VAE gives the image composited on mid-gray.
+- Other RGBA autoencoders in the table below retrain the VAE. This one does not.
+
+## Latents
+
+An RGBA image of size `H x W` is stored as two latents, both in the Z-Image latent space:
+
+| latent | shape | content |
+|---|---|---|
+| `z_main` | `16 x H/8 x W/8` | the image |
+| `z_panel` | `16 x H/16 x W/16` | a half-resolution alpha panel (+25% tokens) |
+
+## Reconstruction on AIM-500
+
+500 images, evaluated with the protocol used in the Qwen-Image-Layered paper (the AlphaVAE evaluation: composite on 9 background colours, save as JPEG quality 75, average the 7 categories with equal weight). All rows were measured by us with the same script; the two reference models were run from their released weights.
+
+| model | base VAE | PSNR ↑ | SSIM ↑ | LPIPS ↓ | rFID ↓ | alpha MAE ↓ |
+|---|---|---:|---:|---:|---:|---:|
+| **PottoAlpha-VAE 16-ch (this repo)** | frozen | **39.12** | 0.9803 | 0.0162 | 3.93 | **0.0031** |
+| Qwen-Image-Layered VAE | retrained | 38.73 | 0.9805 | **0.0119** | **3.13** | 0.0035 |
+| AlphaVAE (FLUX) | retrained | 38.62 | 0.9803 | 0.0187 | 6.91 | 0.0048 |
+
+The numbers were measured on CUDA with the base VAE in bfloat16 and the latents rounded to bfloat16.
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+python scripts/roundtrip.py input.png output.png
+```
+
+```python
+import torch
+from pottoalpha_vae import PottoAlphaVAE
+
+model = PottoAlphaVAE.from_pretrained("pottokao/pottoalpha-vae-zimage-16ch").to("cuda")
+
+# rgb: [1, 3, H, W] straight colour, alpha: [1, 1, H, W], both in [0, 1]; H and W multiples of 16
+z_main, z_panel = model.encode(rgb, alpha)
+rgb_hat, alpha_hat = model.decode(z_main, z_panel)
+```
+
+The base VAE is downloaded from `Tongyi-MAI/Z-Image-Turbo` (subfolder `vae`). To use a local copy, pass it as `base_vae=`.
+
+## Notes
+
+- Image sides must be multiples of 16. The evaluation above was run at 1024 px.
+- `decode(z_main)` without the panel also returns RGBA, at lower alpha accuracy.
+- This repository contains the autoencoder only: inference code and weights.
+
+## Files
+
+| file | content |
+|---|---|
+| `pottoalpha_vae_zimage16_p512.safetensors` | encoder and decoder weights |
+| `reader_table_p512.npz` | table used by the alpha reader |
+| `config.json` | settings |
+| `pottoalpha_vae/` | inference code |
+
+## License
+
+- The code and weights in this repository are released under the **PottoAlpha Community License 1.0** (see `LICENSE`). In short: free for research and personal use, and free for commercial use by individuals and organisations with annual revenue below US$1,000,000. Above that, commercial use needs a separate licence; open a discussion on the model page.
+- The Z-Image base VAE is not part of this repository. Get it from its official source and follow its licence (Apache-2.0).
+- AIM-500 is used for evaluation only. No image from it is included here.

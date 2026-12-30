@@ -1,0 +1,14 @@
+{
+  "base_vae": "Tongyi-MAI/Z-Image-Turbo (subfolder vae)",
+  "latent_channels": 16,
+  "panel_block": 2,
+  "max_delta": 1.5,
+  "refiner_ch": 128,
+  "gf_r": 2,
+  "gf_eps": 0.0001,
+  "gf_mix": 0.4,
+  "tau": 0.05,
+  "bp_steps": 5,
+  "weights_file": "pottoalpha_vae_zimage16_p512.safetensors",
+  "table_file": "reader_table_p512.npz"
+}
