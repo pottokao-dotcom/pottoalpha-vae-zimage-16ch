@@ -42,6 +42,14 @@ An RGBA image of size `H x W` is stored as two latents, both in the Z-Image late
 | Qwen-Image-Layered VAE | retrained | 38.73 | 0.9805 | **0.0119** | **3.13** | 0.0035 |
 | AlphaVAE (FLUX) | retrained | 38.62 | 0.9803 | 0.0187 | 6.91 | 0.0048 |
 
+PSNR by background colour (dB):
+
+| model | gray | black | white | red | green | blue | yellow | cyan | magenta | mean |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **PottoAlpha-VAE 16-ch (this repo)** | **40.85** | **38.82** | 38.81 | **39.09** | **39.13** | **38.62** | **38.67** | **39.11** | **39.02** | 39.12 |
+| Qwen-Image-Layered VAE | 40.06 | 38.42 | **39.16** | 38.48 | 38.47 | 38.22 | 38.56 | 38.68 | 38.53 | 38.73 |
+| AlphaVAE (FLUX) | 40.75 | 38.64 | 38.05 | 38.70 | 38.80 | 37.96 | 38.26 | 38.30 | 38.13 | 38.62 |
+
 The numbers were measured on CUDA with the base VAE in bfloat16 and the latents rounded to bfloat16.
 
 ## Usage
